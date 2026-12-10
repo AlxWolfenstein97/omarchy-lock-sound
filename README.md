@@ -13,8 +13,7 @@ Lock Sound plays the sound through the small `omarchy-sound` player that
 installs, so set that up first (it also explains how to get the HEV Suit
 theme).
 
-Then add Lock Sound. It's on the [Omarchy plugin marketplace](https://plugins.omarchy.org/plugin.html?id=io.github.alxwolfenstein97.lock-sound).
-Paste this into a terminal:
+Then add Lock Sound by pasting this into a terminal:
 
 ```bash
 omarchy plugin add https://github.com/AlxWolfenstein97/omarchy-lock-sound.git --enable
