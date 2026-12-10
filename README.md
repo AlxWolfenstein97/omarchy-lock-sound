@@ -23,7 +23,7 @@ disables the stock lock while this one is enabled (you only run one locker).
 1. You fail a password attempt on the lock screen.
 2. `Service.qml` → `handlePasswordFailure()` calls
    `Quickshell.execDetached(["omarchy-sound", "denied"])`.
-3. `omarchy-sound` (tiny dispatcher you install once — see HEV Suit README)
+3. `omarchy-sound` (tiny dispatcher you install once — installed by [HEV Suit sound hooks](https://github.com/AlxWolfenstein97/omarchy-hev-suit-sound-hooks)’ `install-sounds.sh`)
    plays `~/.local/state/omarchy/current/theme/sounds/denied.ogg` if present.
 4. Switch themes: cue follows the theme folder. Switch away from a theme with
    no `denied.ogg`: quiet. Remove this plugin: stock lock comes back, no cue.
