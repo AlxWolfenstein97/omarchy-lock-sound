@@ -81,11 +81,9 @@ stock lock by itself.
 
 - **[Omacord](https://github.com/ASwenia/omacord)** — Vesktop / Vencord Discord
   follows Omarchy themes live. No theme carousel / mockup picker: it **syncs**,
-  and that’s the right call:  
-  `omarchy plugin add https://github.com/ASwenia/omacord --enable`
+  and that’s the right call.
 - **[Steam Theme Sync](https://github.com/Lik1ch/omarchy-steam-theme-sync)** — the Steam client
-  follows Omarchy themes live:  
-  `omarchy plugin add https://github.com/Lik1ch/omarchy-steam-theme-sync --enable`
+  follows Omarchy themes live, so your game library matches the rest of the desktop.
 
 ## Credits / license
 
