@@ -17,7 +17,6 @@ Then add Lock Sound by pasting this into a terminal:
 
 ```bash
 omarchy plugin add https://github.com/AlxWolfenstein97/omarchy-lock-sound.git --enable
-omarchy-restart-shell
 ```
 
 It takes the stock lock screen's place. If you made your own copy of the
@@ -36,7 +35,6 @@ Any theme can use it: a theme only needs a `sounds/denied.ogg` file.
 
 ```bash
 omarchy plugin remove io.github.alxwolfenstein97.lock-sound --yes
-omarchy-restart-shell
 ```
 
 The stock lock screen comes back.
