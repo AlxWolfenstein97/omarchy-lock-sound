@@ -72,8 +72,9 @@ enabled. Compared with stock, it adds two things:
 
 `FingerprintModel.js` is unchanged, and the stock `poster.sh` (the still
 frame for video wallpapers) is used from Omarchy's own folder. When Omarchy's
-lock changes, this repo catches up, and `omarchy plugin update` brings it to
-you. Lock Sound writes no files and ships no audio.
+lock changes, this repo catches up (a weekly job compares the copies with
+Omarchy's newest stable release and says so), and `omarchy plugin update`
+brings it to you. Lock Sound writes no files and ships no audio.
 
 ### Credits
 

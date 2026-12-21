@@ -1,0 +1,75 @@
+# From https://raw.githubusercontent.com/omacom/omarchy/v4.6.1/shell/plugins/lock/FingerprintModel.js
+// A backward clock step cannot count as a completed idle window.
+// A failed probe is unknown, so it cannot disable authentication for the lock.
+// A few consecutive misses avoid reporting a single claim conflict.
+// Abort before the D-Bus claim timeout, while allowing slow device opens.
+// Back off missing prompts and fast device errors; ordinary mismatches
+// Event-loop stalls may also open the grace window; retries remain paced.
+// Ignore transient misses while the asynchronous resume restart lands.
+// Leave enough idle time for fprintd to exit and clear a wedged claim.
+// Monotonic timers pause across suspend; a wall-clock gap detects resume.
+// Preserve the daemon idle window even under continuous user activity.
+// Resume-time misses stay at the first tier while fprintd restarts.
+// and a full scan window without a finger keep the normal swipe interval.
+ERROR_RETRY_BASE_MS: ERROR_RETRY_BASE_MS,
+ERROR_RETRY_CAP_MS: ERROR_RETRY_CAP_MS,
+FAST_ERROR_MS: FAST_ERROR_MS,
+FPRINTD_IDLE_EXIT_MS: FPRINTD_IDLE_EXIT_MS,
+IDLE_CLEAR_MS: IDLE_CLEAR_MS,
+MATCH_RETRY_MS: MATCH_RETRY_MS,
+NUDGE_COOLDOWN_MS: NUDGE_COOLDOWN_MS,
+REACH_TIMEOUT_MS: REACH_TIMEOUT_MS,
+RESUME_GRACE_MS: RESUME_GRACE_MS,
+SLEEP_GAP_MS: SLEEP_GAP_MS,
+UNAVAILABLE_AFTER: UNAVAILABLE_AFTER,
+classifyProbe: classifyProbe,
+function classifyProbe(text) {
+function inResumeGrace(nowMs, resumedAtMs) {
+function isUnavailable(streak) {
+function nextStreak(streak, usableAttempt, inResumeGrace) {
+function retryDelayMs(streak) {
+function shouldNudge(nowMs, lastNudgeMs, lastSettleMs, currentIntervalMs) {
+function spannedSleep(elapsedMs, expectedMs) {
+if (/^[ \t]*-[ \t]*#[0-9]+:/m.test(s)) return "yes"
+if (/has no fingers enrolled/i.test(s)) return "no"
+if (currentIntervalMs <= MATCH_RETRY_MS) return false
+if (currentIntervalMs >= ERROR_RETRY_CAP_MS && sinceSettle < IDLE_CLEAR_MS) return false
+if (inResumeGrace) return 1
+if (resumedAtMs <= 0) return false
+if (s === "no") return "no"
+if (sinceNudge >= 0 && sinceNudge < Math.max(NUDGE_COOLDOWN_MS, currentIntervalMs)) return false
+if (sinceSettle < 0) sinceSettle = 0
+if (streak <= 0) return MATCH_RETRY_MS
+if (typeof module !== "undefined") {
+if (usableAttempt) return 0
+inResumeGrace: inResumeGrace,
+isUnavailable: isUnavailable
+module.exports = {
+nextStreak: nextStreak,
+retryDelayMs: retryDelayMs,
+return "unknown"
+return Math.min(delay, ERROR_RETRY_CAP_MS)
+return elapsed >= 0 && elapsed < RESUME_GRACE_MS
+return elapsedMs > expectedMs + SLEEP_GAP_MS
+return streak + 1
+return streak >= UNAVAILABLE_AFTER
+return true
+shouldNudge: shouldNudge,
+spannedSleep: spannedSleep,
+var ERROR_RETRY_BASE_MS = 1000
+var ERROR_RETRY_CAP_MS = 40000
+var FAST_ERROR_MS = 2000
+var FPRINTD_IDLE_EXIT_MS = 30000
+var IDLE_CLEAR_MS = 32000
+var MATCH_RETRY_MS = 250
+var NUDGE_COOLDOWN_MS = 2000
+var REACH_TIMEOUT_MS = 20000
+var RESUME_GRACE_MS = 5000
+var SLEEP_GAP_MS = 2000
+var UNAVAILABLE_AFTER = 3
+var delay = ERROR_RETRY_BASE_MS * Math.pow(2, streak - 1)
+var elapsed = nowMs - resumedAtMs
+var s = String(text || "").trim()
+var sinceNudge = nowMs - lastNudgeMs
+var sinceSettle = nowMs - lastSettleMs
+}

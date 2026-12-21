@@ -1,0 +1,6 @@
+# App watch: see tests/app_watch.py. Tab-separated: name, url, pattern, [section].
+# Omarchy's own lock (newest stable release), which Lock Sound's files copy.
+omarchy-lock-view	https://raw.githubusercontent.com/omacom/omarchy/{gh-release:omacom/omarchy}/shell/plugins/lock/LockView.qml	(?m)^(.*\S.*)$
+omarchy-lock-service	https://raw.githubusercontent.com/omacom/omarchy/{gh-release:omacom/omarchy}/shell/plugins/lock/Service.qml	(?m)^(.*\S.*)$
+omarchy-lock-fingerprint	https://raw.githubusercontent.com/omacom/omarchy/{gh-release:omacom/omarchy}/shell/plugins/lock/FingerprintModel.js	(?m)^(.*\S.*)$
+omarchy-lock-manifest	https://raw.githubusercontent.com/omacom/omarchy/{gh-release:omacom/omarchy}/shell/plugins/lock/manifest.json	(?m)^(.*\S.*)$

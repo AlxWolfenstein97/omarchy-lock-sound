@@ -1,0 +1,20 @@
+# From https://raw.githubusercontent.com/omacom/omarchy/v4.6.1/shell/plugins/lock/manifest.json
+"authentication"
+"author": "Omarchy",
+"capabilities": [
+"description": "Quickshell session lock with separate password and fingerprint PAM flows.",
+"entryPoints": {
+"id": "omarchy.lock",
+"keepLoaded": true,
+"kinds": [
+"name": "Lock Screen",
+"omarchy": {
+"schemaVersion": 1,
+"service"
+"service": "Service.qml"
+"version": "1.0.0",
+]
+],
+{
+}
+},
