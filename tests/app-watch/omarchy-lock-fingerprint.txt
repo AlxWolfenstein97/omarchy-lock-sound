@@ -1,4 +1,4 @@
-# From https://raw.githubusercontent.com/omacom/omarchy/v4.6.1/shell/plugins/lock/FingerprintModel.js
+# From https://raw.githubusercontent.com/omacom/omarchy/v4.6.2/shell/plugins/lock/FingerprintModel.js
 // A backward clock step cannot count as a completed idle window.
 // A failed probe is unknown, so it cannot disable authentication for the lock.
 // A few consecutive misses avoid reporting a single claim conflict.

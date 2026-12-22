@@ -1,4 +1,4 @@
-# From https://raw.githubusercontent.com/omacom/omarchy/v4.6.1/shell/plugins/lock/manifest.json
+# From https://raw.githubusercontent.com/omacom/omarchy/v4.6.2/shell/plugins/lock/manifest.json
 "authentication"
 "author": "Omarchy",
 "capabilities": [

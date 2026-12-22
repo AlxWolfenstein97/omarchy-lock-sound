@@ -1,4 +1,4 @@
-# From https://raw.githubusercontent.com/omacom/omarchy/v4.6.1/shell/plugins/lock/LockView.qml
+# From https://raw.githubusercontent.com/omacom/omarchy/v4.6.2/shell/plugins/lock/LockView.qml
 // (icon width plus a gap) so the centered dots never run under it.
 // A VT switch, which the NVIDIA driver forces around every suspend, takes the
 // A head shaking no: four swings that die down, 250ms in all.

@@ -1,4 +1,4 @@
-# From https://raw.githubusercontent.com/omacom/omarchy/v4.6.1/shell/plugins/lock/Service.qml
+# From https://raw.githubusercontent.com/omacom/omarchy/v4.6.2/shell/plugins/lock/Service.qml
 && FingerprintModel.spannedSleep(Date.now() - fingerprintResumeTimer.lastTickMs, fingerprintResumeTimer.interval)) {
 && FingerprintModel.spannedSleep(now - fingerprintSleepWatch.lastTickMs, fingerprintSleepWatch.interval)) {
 // $PPID is this shell: a crash re-execs in place, so its pid is the one to skip.
@@ -16,11 +16,12 @@
 // A suspended PAM conversation may be orphaned by the daemon restart.
 // An attempt already running is left to finish under its own timeouts, so
 // An error can arrive before the sleep watcher notices the wall-clock gap.
+// Blank only once input is idle, so the next input, even a locked
 // Bound claims that never prompt; a normal verify waits for a finger
 // Covers the compositor settling; screens coming back re-arm it.
 // Decisions read the lock state afresh. A property binding that missed a change
 // Detect resume both during an active attempt and during backoff.
-// Hyprland lights the panel for any key, but a bound key like volume never
+// Hyprland lights the panel for any key, but a bound key like volume or
 // Keep fprintd errors distinguishable from an explicit empty enrollment.
 // No lock before PAM is known good. An answer from before then may be stale --
 // No output to read the lock off yet.
@@ -47,20 +48,22 @@
 // a slow claim still completes; only the next one waits for a wake.
 // abort() delivers no completion signal, so close the attempt here
 // abort() gives no completion signal; settle the attempt here.
+// after a blank wakes the reader through the usual wake path.
 // already owns this still (or is probing its native dimensions at startup).
 // and always clear pendingPassword even if the lock was already dismissed.
+// and no countdown is pending, so the resume run-up is left alone; input
 // another locker runs. Outputs are often still absent here, so ask until the
 // answer means something.
 // at once, as the sleep watch does.
 // avoids decoding the wallpaper twice at startup and on theme changes, and
 // avoids holding a second copy in RAM. Video posters, in-place overwrites,
+// binding that never reaches the lock view, is an idle-to-active
 // blank the freshly woken unlock screen under the user. Wall-clock time
 // exposes the gap: take a fresh run-up instead of blanking.
 // ext-session-lock outlives its client, and a restart carries no lock over, so
 // fingerprint PAM stays armed for the whole lock, so gating on
 // idle run-up blanked the lock just as it appeared.
 // isn't held awake all night; any wake starts it again.
-// lit. Blank once input has been quiet for the run-up and no countdown is
 // logind holds a suspend for its inhibitor delay, at most 15 seconds here.
 // may also be another shell's live lock, which Hyprland would let this one
 // notification once reported locked after an unlock, and a lock request before
@@ -71,13 +74,14 @@
 // outputs without a desktop panel, and sessions without the background
 // panel and the reader come back once a sleep is seen; the blank countdown
 // panel lights (on NVIDIA it waits out a VT switch and a modeset), so the
-// pending, so the resume run-up is left alone.
 // per output at physical screen size. Sharing that cache entry per output
+// power never reaches the lock surface, so nothing re-arms the blank or
 // pre-suspend lock request is marked here instead.
-// reaches the lock surface, so nothing re-arms the blank and the lock stays
+// quiet window ends.
 // remaining wait, so the input guard reads the tier from here instead.
 // removed; a definitive "no" stops retries and hides the indicator.
 // repeats the same request without sleeping, so the sleep has to be seen.
+// resumes the paused reader. Blank once input has been quiet for the run-up
 // retries so a daemon that stays unreachable is asked about ever less often.
 // sees the wall clock jump. Runs only for the seconds after a lock request
 // service keep the hidden preload so suspend-after-lock still draws frame 1.
@@ -90,6 +94,7 @@
 // the streak without settling, so log it here or it leaves no trace.
 // then takes both away again if nothing else happens. The idle service
 // too; settle returns before arming a retry while unconfigured.
+// transition that wakes the reader. lockIdleMonitor blanks when the
 // under pam_fprintd's own timeout after reaching the reader.
 // version, so a file overwritten in place must bump the version too.
 : ""
@@ -301,6 +306,7 @@ if (!fingerprintPaused) return
 if (!fingerprintRetryTimer.running) return
 if (!fingerprintRetryTimer.running) startFingerprint()
 if (!hasRealScreen()) {
+if (!lockIdleMonitor.isIdle) return
 if (!lockRequested || !fingerprintConfigured) return
 if (!lockRequested || !fingerprintPaused) return
 if (!lockRequested || !sessionLock.secure || !fingerprintConfigured || fingerprintPaused) return
@@ -315,10 +321,12 @@ if (!passwordPamConfigured) {
 if (!pendingSessionLock || lastEvent !== "lock-pending: no-real-screen") logEvent("lock-pending: no-real-screen")
 if (!pendingSessionLockTimer.running) pendingSessionLockTimer.start()
 if (!readlinkProc.running) readlinkProc.running = true
+if (!root.authenticatingPassword && !idleBlankTimer.running) root.runBlank()
 if (!root.authenticatingPassword) return
 if (!root.currentlyLocked() && !root.beginLock()) return "failed"
 if (!root.currentlyLocked()) return
 if (!root.currentlyLocked()) return "unlocked"
+if (!root.lockRequested) return
 if (!root.lockRequested) {
 if (!root.passwordPamConfigured) return "missing-pam"
 if (!root.strandedLockResolved) remaining = budget
@@ -347,7 +355,7 @@ if (fingerprintPaused) return
 if (fingerprintSleptWhilePaused) {
 if (fingerprintUnreachedStreak > 0) logEvent("fingerprint-recovered: streak=" + fingerprintUnreachedStreak)
 if (idleBlankTimer.running && idleBlankTimer.armedAt > 0) {
-if (isIdle && root.lockRequested && !root.authenticatingPassword && !idleBlankTimer.running) root.runBlank()
+if (isIdle) {
 if (lockRequested && fingerprintConfigured && !fingerprintAuthenticating) fingerprintRetryTimer.restart()
 if (lockRequested && fingerprintConfigured) {
 if (lockRequested && fingerprintPaused && fingerprintResumeTimer.running
@@ -639,6 +647,7 @@ width: fallbackWidth,
 }
 } else if (!fingerprintConfigured) {
 } else if (previousStreak > 0) {
+} else if (root.fingerprintPaused) {
 } else if (signature !== root.backgroundSignature) {
 } else if (slept || !root.fingerprintPaused || --ticksLeft <= 0) {
 } else {
