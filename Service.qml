@@ -645,16 +645,12 @@ Item {
     }
   }
 
-  // The desktop background service already decodes and caches still wallpapers
-  // per output at physical screen size. Sharing that cache entry per output
-  // avoids decoding the wallpaper twice at startup and on theme changes, and
-  // avoids holding a second copy in RAM. Video posters, in-place overwrites,
-  // outputs without a desktop panel, and sessions without the background
-  // service keep the hidden preload so suspend-after-lock still draws frame 1.
-  readonly property var backgroundService: {
-    var _ = root.shell ? root.shell.services : null
-    return root.shell ? root.shell.serviceFor("omarchy.background") : null
-  }
+  // Omarchy's own lock shares the desktop background service's wallpaper
+  // cache here. Omarchy 4.5+ gives a third-party plugin only its own service,
+  // so this copy goes without it and keeps the hidden preload, which Omarchy's
+  // lock also uses when that service is missing: suspend-after-lock still
+  // draws frame 1. The cost is one more decoded wallpaper in memory.
+  readonly property var backgroundService: null
   readonly property string lockWallpaperPath: videoBackground ? videoPosterPath : backgroundPath
   readonly property string lockWallpaperUrl: lockWallpaperPath && !Util.isVideoPath(lockWallpaperPath)
     ? Util.fileUrl(lockWallpaperPath) + "?lockv=" + backgroundVersion
